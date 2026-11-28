@@ -31,15 +31,7 @@ Resultado esperado: {"message":"Debe autenticarse con un token válido","status_
 ----------------------------------------------------------------------------------------------------
 1a) Registrar un pago
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 2,
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": 45000.00,
-    "interes": 0.00
-}
-'
+curl --location --request POST 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 2,"fechaPago": "2026-11-15","medioPago": "TRANSFERENCIA","importePagado": 45000.00,"interes": 0.00}'
 
 HTTP esperado: 201 Created
 Resultado esperado:
@@ -62,15 +54,7 @@ Resultado esperado:
 
 1b) Registrar un pago con intereses
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 4,
-    "medioPago": "EFECTIVO",
-    "importePagado": 360000.00,
-    "interes": 10000.00
-}
-'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 4,"fechaPago": "2026-11-15","medioPago": "EFECTIVO","importePagado": 360000.00,"interes": 10000.00}'
 
 HTTP esperado: 201 Created
 Resultado esperado:
@@ -176,14 +160,7 @@ Resultado esperado:
 ----------------------------------------------------------------------------------------------------
 4a) Importe pagado inferior al importe de la factura
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 5,
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": 1000.00,
-    "interes": 0.00
-}'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 5,"medioPago": "TRANSFERENCIA","importePagado": 1000.00,"interes": 0.00}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado: 
@@ -195,15 +172,7 @@ Resultado esperado:
 
 4b) Importe pagado negativo
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 5,
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": -1000.00,
-    "interes": 0.00
-}
-'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 5,"medioPago": "TRANSFERENCIA","importePagado": -1000.00,"interes": 0.00}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado:
@@ -215,15 +184,7 @@ Resultado esperado:
 
 4c) Interés negativo
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 5,
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": 44000.00,
-    "interes": -1000.00
-}
-'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 5,"medioPago": "TRANSFERENCIA","importePagado": 44000.00,"interes": -1000.00}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado:
@@ -235,16 +196,7 @@ Resultado esperado:
 
 4d) Fecha de pago futura
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 5,
-    "fechaPago": "2099-01-01",
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": 45000.00,
-    "interes": 0.00
-}
-'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 5,"fechaPago": "2027-01-01","medioPago": "TRANSFERENCIA","importePagado": 45000.00,"interes": 0.00}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado: 
@@ -256,16 +208,7 @@ Resultado esperado:
 
 4e) Fecha de pago anterior a la emisión de la factura
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 5,
-    "fechaPago": "2025-01-01",
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": 280000.00,
-    "interes": 0.00
-}
-'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 5,"fechaPago": "2025-01-01","medioPago": "TRANSFERENCIA","importePagado": 280000.00,"interes": 0.00}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado: 
@@ -280,14 +223,7 @@ Resultado esperado:
 ----------------------------------------------------------------------------------------------------
 5a) Factura inexistente al registrar un pago
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 999,
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": 45000.00,
-    "interes": 0.00
-}'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 999,"medioPago": "TRANSFERENCIA","importePagado": 45000.00,"interes": 0.00}'
 
 HTTP esperado: 404 Not Found
 Resultado esperado:
@@ -314,15 +250,7 @@ Resultado esperado:
 ----------------------------------------------------------------------------------------------------
 6a) Intentar registrar dos pagos para la misma factura
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 2,
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": 350000.00,
-    "interes": 0.00
-}
-'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 2,"medioPago": "TRANSFERENCIA","importePagado": 350000.00,"interes": 0.00}'
 
 HTTP esperado: 409 Conflict
 Resultado esperado: 
@@ -334,14 +262,7 @@ Resultado esperado:
 
 6b) Intentar pagar una factura anulada
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "facturaId": 1,
-    "medioPago": "TRANSFERENCIA",
-    "importePagado": 350000.00,
-    "interes": 0.00
-}'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 1,"medioPago": "TRANSFERENCIA","importePagado": 350000.00,"interes": 0.00}'
 
 HTTP esperado: 409 Conflict
 Resultado esperado:

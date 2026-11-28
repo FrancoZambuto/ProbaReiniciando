@@ -30,16 +30,7 @@ Resultado esperado: {"message":"Debe autenticarse con un token válido","status_
 ----------------------------------------------------------------------------------------------------
 1a) Registrar un incidente de plomería con prioridad alta
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 1,
-    "titulo": "Pérdida de agua en la cocina",
-    "descripcion": "La canilla de la cocina pierde agua de forma constante desde hace dos días.",
-    "categoria": "PLOMERIA",
-    "prioridad": "ALTA"
-}
-'
+curl --location --request POST 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 1, "titulo": "Pérdida de agua en la cocina", "descripcion": "La canilla de la cocina pierde agua de forma constante desde hace dos días.", "categoria": "PLOMERIA", "prioridad": "ALTA"}'
 
 HTTP esperado: 201 Created
 Resultado esperado:
@@ -55,26 +46,16 @@ Resultado esperado:
     "_links": {
     "self": {
     "href": "http://localhost:8081/incidentes/2"
-     }, "contrato": {
+    }, "contrato": {
     "href": "http://localhost:8081/contratos/1" },
     "informes": {
     "href": "http://localhost:8081/informes-resolucion?incidenteId=2"
     }
- }
-
+}
 
 1b) Registrar un incidente de electricidad con prioridad baja
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 1,
-    "titulo": "Tomacorriente sin funcionar en el dormitorio",
-    "descripcion": "El tomacorriente de la pared norte del dormitorio dejó de funcionar.",
-    "categoria": "ELECTRICIDAD",
-    "prioridad": "BAJA"
-}
-'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 1,"titulo": "Tomacorriente sin funcionar en el dormitorio","descripcion": "El tomacorriente de la pared norte del dormitorio dejó de funcionar.","categoria": "ELECTRICIDAD","prioridad": "BAJA"}'
 
 HTTP esperado: 201 Created
 Resultado esperado:
@@ -102,16 +83,7 @@ Resultado esperado:
 
 1c) Registrar un incidente general con prioridad media
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 2,
-    "titulo": "Puerta del balcón desajustada",
-    "descripcion": "La puerta del balcón roza el marco y no cierra bien.",
-    "categoria": "GENERAL",
-    "prioridad": "MEDIA"
-}
-'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 2,"titulo": "Puerta del balcón desajustada","descripcion": "La puerta del balcón roza el marco y no cierra bien.","categoria": "GENERAL","prioridad": "MEDIA"}'
 
 HTTP esperado: 201 Created
 Resultado esperado:
@@ -194,9 +166,7 @@ Resultado esperado:
 ----------------------------------------------------------------------------------------------------
 3a) Pasar un incidente de ABIERTO a EN_PROCESO
 
-curl --location --request PATCH 'http://localhost:8081/incidentes/1/estado' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{"estado": "EN_PROCESO"}'
+curl --location --request PATCH 'http://localhost:8081/incidentes/1/estado' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"estado": "EN_PROCESO"}'
 
 HTTP esperado: 200 OK
 Resultado esperado:
@@ -224,9 +194,7 @@ Resultado esperado:
 
 3b) Cancelar un incidente abierto
 
-curl --location --request PATCH 'http://localhost:8081/incidentes/2/estado' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{"estado": "CANCELADO"}'
+curl --location --request PATCH 'http://localhost:8081/incidentes/2/estado' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"estado": "CANCELADO"}'
 
 HTTP esperado: 200 OK
 Resultado esperado:
@@ -465,13 +433,7 @@ Resultado esperado: []
 ----------------------------------------------------------------------------------------------------
 6a) Datos obligatorios faltantes (sin título ni descripción)
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 1,
-    "categoria": "PLOMERIA",
-    "prioridad": "ALTA"
-}'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 1,"categoria": "PLOMERIA","prioridad": "ALTA"}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado:
@@ -482,15 +444,7 @@ Resultado esperado:
 }
 6b) Categoría inexistente
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 1,
-    "titulo": "Humedad en el techo",
-    "descripcion": "Aparecieron manchas de humedad en el techo del living.",
-    "categoria": "ALBANILERIA",
-    "prioridad": "ALTA"
-}'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 1,"titulo": "Humedad en el techo","descripcion": "Aparecieron manchas de humedad en el techo del living.","categoria": "ALBANILERIA","prioridad": "ALTA"}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado:
@@ -502,15 +456,7 @@ Resultado esperado:
 
 6c) Prioridad inexistente
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 1,
-    "titulo": "Humedad en el techo",
-    "descripcion": "Aparecieron manchas de humedad en el techo del living.",
-    "categoria": "GENERAL",
-    "prioridad": "URGENTE"
-}'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 1,"titulo": "Humedad en el techo","descripcion": "Aparecieron manchas de humedad en el techo del living.","categoria": "GENERAL","prioridad": "URGENTE"}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado:
@@ -522,15 +468,7 @@ Resultado esperado:
 
 6d) Título de más de 255 caracteres
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 1,
-    "titulo": "Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimie",
-    "descripcion": "Descripción válida del problema.",
-    "categoria": "GENERAL",
-    "prioridad": "BAJA"
-}'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 1,"titulo": "Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimie","descripcion": "Descripción válida del problema.","categoria": "GENERAL","prioridad": "BAJA"}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado:
@@ -542,9 +480,7 @@ Resultado esperado:
 
 6e) Cambio de estado con un valor inexistente
 
-curl --location --request PATCH 'http://localhost:8081/incidentes/3/estado' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{"estado": "FINALIZADO"}'
+curl --location --request PATCH 'http://localhost:8081/incidentes/3/estado' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"estado": "FINALIZADO"}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado:
@@ -556,9 +492,7 @@ Resultado esperado:
 
 6f) Cambio de estado sin indicar el estado
 
-curl --location --request PATCH 'http://localhost:8081/incidentes/3/estado' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{}'
+curl --location --request PATCH 'http://localhost:8081/incidentes/3/estado' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{}'
 
 HTTP esperado: 400 Bad Request
 Resultado esperado:
@@ -574,16 +508,7 @@ Resultado esperado:
 ----------------------------------------------------------------------------------------------------
 7a) Contrato inexistente al registrar un incidente
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 999,
-    "titulo": "Pérdida de gas en la cocina",
-    "descripcion": "Se siente olor a gas cerca de la cocina.",
-    "categoria": "GAS",
-    "prioridad": "ALTA"
-}
-'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 999,"titulo": "Pérdida de gas en la cocina","descripcion": "Se siente olor a gas cerca de la cocina.","categoria": "GAS","prioridad": "ALTA"}'
 
 HTTP esperado: 404 Not Found
 Resultado esperado:
@@ -607,9 +532,7 @@ Resultado esperado:
 
 7c) Cambio de estado de un incidente inexistente
 
-curl --location --request PATCH 'http://localhost:8081/incidentes/999/estado' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{"estado": "EN_PROCESO"}'
+curl --location --request PATCH 'http://localhost:8081/incidentes/999/estado' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"estado": "EN_PROCESO"}'
 
 HTTP esperado: 404 Not Found
 Resultado esperado:
@@ -636,16 +559,7 @@ Resultado esperado:
 ----------------------------------------------------------------------------------------------------
 8a) Registrar un incidente sobre un contrato que no está activo (contrato 3, FINALIZADO)
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 3,
-    "titulo": "Pérdida de agua en el baño",
-    "descripcion": "La canilla del baño pierde agua.",
-    "categoria": "PLOMERIA",
-    "prioridad": "MEDIA"
-}
-'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 3,"titulo": "Pérdida de agua en el baño","descripcion": "La canilla del baño pierde agua.","categoria": "PLOMERIA","prioridad": "MEDIA"}'
 
 HTTP esperado: 409 Conflict
 Resultado esperado:
@@ -657,16 +571,7 @@ Resultado esperado:
 
 8b) Registrar un incidente sobre un contrato eliminado (contrato 4)
 
-curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{
-    "contratoId": 4,
-    "titulo": "Pérdida de agua en el baño",
-    "descripcion": "La canilla del baño pierde agua.",
-    "categoria": "PLOMERIA",
-    "prioridad": "MEDIA"
-}
-'
+curl --location 'http://localhost:8081/incidentes' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"contratoId": 4,"titulo": "Pérdida de agua en el baño","descripcion": "La canilla del baño pierde agua.","categoria": "PLOMERIA","prioridad": "MEDIA"}'
 
 HTTP esperado: 404 Not Found
 Resultado esperado:
@@ -679,9 +584,7 @@ Resultado esperado:
 8c) Transición de estado no permitida: resolver un incidente ABIERTO mediante el cambio de estado
 (la resolución se realiza mediante el informe de resolución de S04)
 
-curl --location --request PATCH 'http://localhost:8081/incidentes/3/estado' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{"estado": "RESUELTO"}'
+curl --location --request PATCH 'http://localhost:8081/incidentes/3/estado' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"estado": "RESUELTO"}'
 
 HTTP esperado: 409 Conflict
 Resultado esperado:
@@ -693,9 +596,7 @@ Resultado esperado:
 
 8d) Transición de estado no permitida: reactivar un incidente cancelado (el incidente 2 quedó CANCELADO en el caso 3b)
 
-curl --location --request PATCH 'http://localhost:8081/incidentes/2/estado' --header 'Authorization: Bearer <TOKEN>' \
---header 'Content-Type: application/json' \
---data '{"estado": "EN_PROCESO"}'
+curl --location --request PATCH 'http://localhost:8081/incidentes/2/estado' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"estado": "EN_PROCESO"}'
 
 HTTP esperado: 409 Conflict
 Resultado esperado:

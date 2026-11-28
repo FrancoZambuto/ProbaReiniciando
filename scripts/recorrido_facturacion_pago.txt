@@ -80,10 +80,7 @@ Resultado esperado: datos del pago con los enlaces HATEOAS
 5) COMPROBAR QUE UN SEGUNDO PAGO SEA RECHAZADO
 ----------------------------------------------------------------------------------------------------
 
-curl --location 'http://localhost:8081/pagos' \
---header 'Content-Type: application/json' \
---header 'Authorization: Bearer <TOKEN>' \
---data '{
+curl --location 'http://localhost:8081/pagos' --header 'Content-Type: application/json' --header 'Authorization: Bearer <TOKEN>' --data '{
     "facturaId": 1,
     "fechaPago": "2025-01-01",
     "medioPago": "TRANSFERENCIA",

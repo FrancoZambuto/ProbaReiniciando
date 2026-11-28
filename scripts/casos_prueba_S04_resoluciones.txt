@@ -1,0 +1,249 @@
+CASOS DE PRUEBA - S04 INFORMES DE RESOLUCIÓN
+Responsable: Ariel Reynoso
+
+Preparar los incidentes siguiendo los casos 1a, 1b, 1c, 3a y 3b de casos_prueba_S03_incidentes.txt.
+
+Antes de empezar, el incidente 1 debe estar EN_PROCESO, el 2 CANCELADO y el 3 ABIERTO.
+Los tres deben estar sin informes de resolución. Los IDs de incidente corresponden a una base con la tabla de incidentes inicialmente vacía. 
+Si difieren, reemplazarlos en las solicitudes. Si el contrato 2 dejó de estar vigente, usar el contrato 1 para el caso 1c de S03, tal como indica ese archivo.
+
+Ejecutar los casos en orden. Reemplazar <TOKEN> por el JWT del caso 0, <ID_INFORME_1>
+por el ID devuelto en el caso 1 y <ID_INFORME_2> por el ID devuelto en el caso 7c.
+La fecha y la hora de resolución las genera el sistema.
+
+----------------------------------------------------------------------------------------------------
+0) OBTENER EL TOKEN (JWT)
+----------------------------------------------------------------------------------------------------
+Obtener el token con el usuario de prueba de scripts/datos_prueba.sql:
+
+curl --location --request POST 'http://localhost:8081/login' --header 'Content-Type: application/json' --data-raw '{"username": "admin", "pass": "admin123"}'
+
+HTTP esperado: 200 OK
+Resultado esperado: {"token": "eyJ...", "tipo": "Bearer"}
+
+Sin token, la consulta debe ser rechazada:
+
+curl --location 'http://localhost:8081/informes-resolucion?incidenteId=1'
+
+HTTP esperado: 401 Unauthorized
+Resultado esperado: el sistema solicita autenticación y no devuelve el listado.
+
+----------------------------------------------------------------------------------------------------
+1) OPERACIÓN PRINCIPAL EXITOSA: RESOLVER UN INCIDENTE Y REGISTRAR EL INFORME
+----------------------------------------------------------------------------------------------------
+Resolver el incidente 1, que está EN_PROCESO.
+
+curl -X 'POST' \
+  'http://localhost:8081/informes-resolucion' \
+  -H 'accept: */*' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc5NTkwMTQxMywiZXhwIjoxNzk1OTA1MDEzfQ.hVM_6CBzHAjZ0VFuk2g2Z5EGXY88VF_jAqM0XDYtxrl02bVRv4CKHiQ3MKdGcw3iSPb9wXvHjKHUyf0B_Y3-hA' \
+  -H 'Content-Type: application/json' \
+  -d '{   "incidenteId": 1,
+    "descripcionTrabajo": "Se reemplazó la junta de la canilla de la cocina.",
+    "responsable": "Ariel Reynoso",
+    "costo": 1500.00,
+    "observaciones": "Se probó la conexión y se verificó que no hubiera pérdidas."
+}'
+HTTP esperado: 201 Created
+Resultado esperado: se crea un informe para el incidente 1 con ID y fecha y hora generados por el sistema. 
+El informe conserva la descripción, el responsable, el costo y las observaciones enviados. Anotar el ID como <ID_INFORME_1> y la fecha y hora informada.
+
+1b) Verificar el estado del incidente y su historial
+
+curl -X 'GET' 'http://localhost:8081/incidentes/1' -H 'accept: application/json' -H 'Authorization: Bearer <TOKEN>'
+curl -X 'GET' 'http://localhost:8081/incidentes/1/historial' -H 'accept: application/json' -H  'Authorization: Bearer <TOKEN>'
+
+HTTP esperado: 200 OK en ambas consultas
+Resultado esperado: el incidente queda RESUELTO. El historial conserva el alta y el inicio de atención, y suma una sola transición de EN_PROCESO a RESUELTO.
+La fechaHora de esa transición coincide con la fecha y hora del informe.
+
+----------------------------------------------------------------------------------------------------
+2) CONSULTA POR IDENTIFICADOR
+----------------------------------------------------------------------------------------------------
+curl -X 'GET' 'http://localhost:8081/informes-resolucion/1' -H 'accept: */*' -H  'Authorization: Bearer <TOKEN>'
+
+HTTP esperado: 200 OK
+Resultado esperado: se devuelve el informe del caso 1 con sus datos y los enlaces HATEOAS:
+  "self":      http://localhost:8081/informes-resolucion/<ID_INFORME_1>
+  "incidente": http://localhost:8081/incidentes/1
+
+----------------------------------------------------------------------------------------------------
+3) LISTADO CON FILTROS
+----------------------------------------------------------------------------------------------------
+3a) Filtrar por el incidente 1 usando el enlace "informes" del caso 1b
+
+curl -X 'GET' 'http://localhost:8081/informes-resolucion?incidenteId=1'-H 'accept: */*' -H 'Authorization: Bearer <TOKEN>'
+
+HTTP esperado: 200 OK
+Resultado esperado: el listado contiene únicamente el informe <ID_INFORME_1>,
+asociado al incidente 1.
+
+3b) Filtrar por un incidente sin informes
+
+curl -X 'GET' 'http://localhost:8081/informes-resolucion?incidenteId=2' -H 'accept: */*' -H 'Authorization: Bearer <TOKEN>'
+
+HTTP esperado: 200 OK
+Resultado esperado: el listado está vacío. No incluye el informe del incidente 1.
+
+----------------------------------------------------------------------------------------------------
+4) RECHAZO POR DATOS INVÁLIDOS
+----------------------------------------------------------------------------------------------------
+Preparación: pasar el incidente 3 a EN_PROCESO y consultar su historial antes de las
+solicitudes inválidas.
+
+curl -X 'PATCH' 'http://localhost:8081/incidentes/3/estado'-H 'accept: application/json' \
+  -H 'Authorization: Bearer <TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "estado": "EN_PROCESO"
+}'
+curl -X 'GET'  'http://localhost:8081/incidentes/3/historial' -H 'accept: application/json' -H 'Authorization: Bearer <TOKEN>'
+
+HTTP esperado: 200 OK en ambas solicitudes
+Resultado esperado: el incidente 3 queda EN_PROCESO y el historial registra la transición
+desde ABIERTO.
+
+4a) Enviar un costo negativo para un incidente que sí puede resolverse
+
+curl -X 'POST' 'http://localhost:8081/informes-resolucion'-H 'accept: */*'-H 'Authorization: Bearer <TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -d '{   "incidenteId": 3,
+    "descripcionTrabajo": "Se ajustó la puerta del balcón.",
+    "responsable": "Ariel Reynoso",
+    "costo": -100.00
+}'
+
+HTTP esperado: 400 Bad Request
+Resultado esperado: se informa que el costo debe ser mayor o igual a cero.
+
+4b) Omitir los campos obligatorios descripción, responsable y costo
+
+curl -X 'POST' 'http://localhost:8081/informes-resolucion' -H 'accept: */*' \
+  -H 'Authorization: Bearer <TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -d '{   "incidenteId": 3
+}
+HTTP esperado: 400 Bad Request
+Resultado esperado: el sistema rechaza los datos obligatorios faltantes.
+
+----------------------------------------------------------------------------------------------------
+5) RECHAZO POR RECURSO INEXISTENTE
+----------------------------------------------------------------------------------------------------
+5a) Intentar resolver un incidente inexistente con datos válidos
+
+curl -X 'POST' 'http://localhost:8081/informes-resolucion' -H 'accept: */*' -H 'Authorization: Bearer <TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -d '{   "incidenteId": 999,
+    "descripcionTrabajo": "Se reparó la conexión.",
+    "responsable": "Ariel Reynoso",
+    "costo": 0.00
+}'
+HTTP esperado: 404 Not Found
+Resultado esperado: se informa que el incidente no existe. No se genera un informe.
+
+----------------------------------------------------------------------------------------------------
+6) RECHAZO POR CONFLICTO DE NEGOCIO
+----------------------------------------------------------------------------------------------------
+6a) Volver a resolver el incidente 1 mientras sigue RESUELTO
+
+curl -X 'POST' 'http://localhost:8081/informes-resolucion' -H 'accept: */*' -H 'Authorization: Bearer <TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -d '{   "incidenteId": 1,
+    "descripcionTrabajo": "Se volvió a revisar la canilla.",
+    "responsable": "Ariel Reynoso",
+    "costo": 0.00
+
+}'
+HTTP esperado: 409 Conflict
+Resultado esperado: se rechaza la resolución porque el incidente debe estar EN_PROCESO.
+
+6b) Verificar que el intento anterior no dejó cambios parciales
+
+curl -X 'GET' 'http://localhost:8081/informes-resolucion/1'-H 'accept: */*' -H 'Authorization: Bearer <TOKEN>'
+curl -X 'GET' 'http://localhost:8081/incidentes/1' -H 'accept: application/json' -H 'Authorization: Bearer <TOKEN>'
+curl -X 'GET' 'http://localhost:8081/incidentes/1/historial' -H 'accept: application/json' -H  'Authorization: Bearer <TOKEN>'
+
+HTTP esperado: 200 OK en las tres consultas
+Resultado esperado: se mantiene únicamente <ID_INFORME_1> con sus datos originales.
+El incidente sigue RESUELTO y su historial coincide con el verificado en el caso 1b.
+
+6c) Intentar resolver el incidente 2, que está CANCELADO
+
+curl -X 'POST' 'http://localhost:8081/informes-resolucion'-H 'accept: */*' -H 'Authorization: Bearer <TOKEN>' \
+  -H 'Content-Type: application/json' \
+  -d '{   "incidenteId": 2,
+    "descripcionTrabajo": "Se revisó el tomacorriente del dormitorio.",
+    "responsable": "Ariel Reynoso",
+    "costo": 0.00
+}'
+HTTP esperado: 409 Conflict
+Resultado esperado: se rechaza la resolución porque el incidente está CANCELADO.
+
+----------------------------------------------------------------------------------------------------
+7) RECORRIDO INTEGRADOR DE MANTENIMIENTO (S03 + S04)
+----------------------------------------------------------------------------------------------------
+El recorrido comienza en S03 (alta e inicio de atención del incidente 1), sigue con
+la primera resolución de S04 (caso 1) y con la verificación del rechazo sin cambios
+(casos 6a y 6b). Continuar con los siguientes pasos sobre ese mismo incidente.
+
+7a) Reabrir el incidente 1 después de la primera resolución (S03)
+
+curl --location --request PATCH 'http://localhost:8081/incidentes/1/estado' --header 'Authorization: Bearer <TOKEN>' \
+--header 'Content-Type: application/json' \
+--data '{"estado": "REABIERTO"}'
+
+HTTP esperado: 200 OK
+Resultado esperado: el incidente queda REABIERTO.
+
+curl --location 'http://localhost:8081/informes-resolucion/<ID_INFORME_1>' --header 'Authorization: Bearer <TOKEN>'
+
+HTTP esperado: 200 OK
+Resultado esperado: el primer informe sigue disponible con sus datos originales.
+
+7b) Volver a iniciar la atención (S03)
+
+curl --location --request PATCH 'http://localhost:8081/incidentes/1/estado' --header 'Authorization: Bearer <TOKEN>' \
+--header 'Content-Type: application/json' \
+--data '{"estado": "EN_PROCESO"}'
+
+HTTP esperado: 200 OK
+Resultado esperado: el incidente vuelve a EN_PROCESO.
+
+7c) Resolver nuevamente el mismo incidente (S04). Informar costo cero y omitir observaciones.
+
+curl --include --location 'http://localhost:8081/informes-resolucion' --header 'Authorization: Bearer <TOKEN>' \
+--header 'Content-Type: application/json' \
+--data '{
+    "incidenteId": 1,
+    "descripcionTrabajo": "Se ajustó el flexible y se verificó nuevamente la conexión.",
+    "responsable": "Ariel Reynoso",
+    "costo": 0.00
+}'
+
+HTTP esperado: 201 Created
+Resultado esperado: se crea un segundo informe para el incidente 1, con costo cero
+y un ID distinto del primero. Anotar el ID como <ID_INFORME_2> y su fecha y hora.
+
+7d) Verificar ambos informes, el estado final y el historial completo
+
+curl --location 'http://localhost:8081/informes-resolucion?incidenteId=1' --header 'Authorization: Bearer <TOKEN>'
+curl --location 'http://localhost:8081/informes-resolucion/<ID_INFORME_2>' --header 'Authorization: Bearer <TOKEN>'
+curl --location 'http://localhost:8081/incidentes/1' --header 'Authorization: Bearer <TOKEN>'
+curl --location 'http://localhost:8081/incidentes/1/historial' --header 'Authorization: Bearer <TOKEN>'
+
+HTTP esperado: 200 OK en las cuatro consultas
+Resultado esperado: el listado contiene exactamente <ID_INFORME_1> y <ID_INFORME_2>,
+con sus datos respectivos. La consulta por ID devuelve el segundo informe.
+El incidente queda RESUELTO y su historial contiene, en orden cronológico:
+  1. Alta en ABIERTO.
+  2. ABIERTO -> EN_PROCESO.
+  3. EN_PROCESO -> RESUELTO (misma fecha y hora que el primer informe).
+  4. RESUELTO -> REABIERTO.
+  5. REABIERTO -> EN_PROCESO.
+  6. EN_PROCESO -> RESUELTO (misma fecha y hora que el segundo informe).
+Los intentos rechazados no agregan informes ni transiciones al historial.
+
+----------------------------------------------------------------------------------------------------
+
+Documentación interactiva (Swagger UI): http://localhost:8081/swagger-ui/index.html
+Especificación OpenAPI (JSON): http://localhost:8081/v3/api-docs
