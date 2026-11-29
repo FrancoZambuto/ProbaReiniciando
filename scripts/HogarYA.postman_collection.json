@@ -22,6 +22,18 @@
     {
       "key": "token",
       "value": ""
+    },
+    {
+      "key": "informesCreados",
+      "value": "0"
+    },
+    {
+      "key": "ID_INFORME_1",
+      "value": ""
+    },
+    {
+      "key": "ID_INFORME_2",
+      "value": ""
     }
   ],
   "item": [
@@ -42,6 +54,7 @@
                   "});",
                   "if (pm.response.code === 200) {",
                   "    pm.collectionVariables.set(\"token\", pm.response.json().token);",
+                  "    pm.collectionVariables.set(\"informesCreados\", 0);",
                   "}"
                 ]
               }
@@ -273,7 +286,7 @@
                 "1"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: datos de la factura 1 con los enlaces HATEOAS\n  \"self\":     http://localhost:8081/facturas/1\n  \"contrato\": http://localhost:8081/contratos/1\n(el enlace \"pago\" se agrega solo cuando la factura tiene un pago registrado en S02)"
+            "description": "HTTP esperado: 200 OK\nResultado esperado: datos de la factura 1 con los enlaces HATEOAS\n(el enlace \"pago\" se agrega solo cuando la factura tiene un pago registrado en S02)"
           }
         },
         {
@@ -967,6 +980,7 @@
                   "});",
                   "if (pm.response.code === 200) {",
                   "    pm.collectionVariables.set(\"token\", pm.response.json().token);",
+                  "    pm.collectionVariables.set(\"informesCreados\", 0);",
                   "}"
                 ]
               }
@@ -1070,7 +1084,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/pagos/1\"\n        },\n        \"factura\": {\n            \"href\": \"http://localhost:8081/facturas/2\"\n        }\n    },\n    \"id\": 1,\n    \"facturaId\": 2,\n    \"fechaPago\": \"<fecha de ejecución>\",\n    \"medioPago\": \"TRANSFERENCIA\",\n    \"importePagado\": 45000.00,\n    \"interes\": 0.00\n}",
+            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 2,\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 45000.0,\n  \"interes\": 0.0\n}",
@@ -1114,7 +1128,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/pagos/2\"\n        },\n        \"factura\": {\n            \"href\": \"http://localhost:8081/facturas/4\"\n        }\n    },\n    \"id\": 2,\n    \"facturaId\": 4,\n    \"fechaPago\": \"<fecha de ejecución>\",\n    \"medioPago\": \"EFECTIVO\",\n    \"importePagado\": 360000.00,\n    \"interes\": 10000.00\n}",
+            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 4,\n  \"medioPago\": \"EFECTIVO\",\n  \"importePagado\": 360000.0,\n  \"interes\": 10000.0\n}",
@@ -1154,7 +1168,7 @@
                 "1"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/pagos/1\"\n        },\n        \"factura\": {\n            \"href\": \"http://localhost:8081/facturas/2\"\n        }\n    },\n    \"id\": 1,\n    \"facturaId\": 2,\n    \"fechaPago\": \"<fecha de ejecución>\",\n    \"medioPago\": \"TRANSFERENCIA\",\n    \"importePagado\": 45000.00,\n    \"interes\": 0.00\n}"
+            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n}"
           }
         },
         {
@@ -1185,7 +1199,7 @@
                 "2"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/facturas/2\"\n        },\n        \"contrato\": {\n            \"href\": \"http://localhost:8081/contratos/1\"\n        }\n    },\n    \"concepto\": \"Reparación de puerta por mal uso\",\n    \"contratoId\": 1,\n    \"estado\": \"PAGADA\",\n    \"fechaEmision\": \"2026-11-15\",\n    \"fechaVencimiento\": \"2026-12-10\",\n    \"id\": 2,\n    \"importe\": 45000.00,\n    \"periodo\": \"2026-12\",\n    \"tipo\": \"ADICIONAL\"\n}"
+            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n}"
           }
         },
         {
@@ -1221,7 +1235,7 @@
                 }
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n    \"_embedded\": {\n        \"pagoResponseDTOList\": [\n            {\n                \"_links\": {\n                    \"self\": {\n                        \"href\": \"http://localhost:8081/pagos/1\"\n                    },\n                    \"factura\": {\n                        \"href\": \"http://localhost:8081/facturas/2\"\n                    }\n                },\n                \"id\": 1,\n                \"facturaId\": 2,\n                \"fechaPago\": \"<fecha de ejecución>\",\n                \"medioPago\": \"TRANSFERENCIA\",\n                \"importePagado\": 45000.00,\n                \"interes\": 0.00\n            }\n        ]\n    }\n}"
+            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n}"
           }
         },
         {
@@ -1256,7 +1270,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado: \n{\n    \"message\": \"El importe pagado debe coincidir con el importe de la factura más los intereses.\",\n    \"status_code\": 400,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado: \n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 5,\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 1000.0,\n  \"interes\": 0.0\n}",
@@ -1300,7 +1314,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n    \"message\": \"El importe pagado debe ser mayor a cero.\",\n    \"status_code\": 400,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 5,\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": -1000.0,\n  \"interes\": 0.0\n}",
@@ -1344,7 +1358,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n    \"message\": \"El interés no puede ser negativo.\",\n    \"status_code\": 400,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 5,\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 44000.0,\n  \"interes\": -1000.0\n}",
@@ -1388,10 +1402,10 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado: \n{\n    \"message\": \"La fecha de pago no puede ser futura.\",\n    \"status_code\": 400,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado: \n{\n}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"facturaId\": 5,\n  \"fechaPago\": \"2099-01-01\",\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 45000.0,\n  \"interes\": 0.0\n}",
+              "raw": "{\n  \"facturaId\": 5,\n  \"fechaPago\": \"2027-01-01\",\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 45000.0,\n  \"interes\": 0.0\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1432,7 +1446,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado: \n{\n    \"message\": \"La fecha de pago debe ser igual o posterior a la fecha de emisión de la factura.\",\n    \"status_code\": 400,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado: \n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 5,\n  \"fechaPago\": \"2025-01-01\",\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 280000.0,\n  \"interes\": 0.0\n}",
@@ -1476,7 +1490,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n    \"message\": \"No se encontró la factura.\",\n    \"status_code\": 404,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 999,\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 45000.0,\n  \"interes\": 0.0\n}",
@@ -1516,7 +1530,7 @@
                 "999"
               ]
             },
-            "description": "HTTP esperado: 404 Not Found\nResultado esperado: \n{\n    \"message\": \"No se encontró el pago.\",\n    \"status_code\": 404,\n    \"uri\": \"/pagos/999\"\n}"
+            "description": "HTTP esperado: 404 Not Found\nResultado esperado: \n{\n}"
           }
         },
         {
@@ -1551,7 +1565,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 409 Conflict\nResultado esperado: \n{\n    \"message\": \"La factura no se encuentra en un estado que permita realizar el pago.\",\n    \"status_code\": 409,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 409 Conflict\nResultado esperado: \n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 2,\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 350000.0,\n  \"interes\": 0.0\n}",
@@ -1595,7 +1609,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 409 Conflict\nResultado esperado:\n{\n    \"message\": \"La factura no se encuentra en un estado que permita realizar el pago.\",\n    \"status_code\": 409,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 409 Conflict\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 1,\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 350000.0,\n  \"interes\": 0.0\n}",
@@ -1626,6 +1640,7 @@
                   "});",
                   "if (pm.response.code === 200) {",
                   "    pm.collectionVariables.set(\"token\", pm.response.json().token);",
+                  "    pm.collectionVariables.set(\"informesCreados\", 0);",
                   "}"
                 ]
               }
@@ -1729,7 +1744,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n    \"id\": 1,\n    \"contratoId\": 1,\n    \"titulo\": \"Pérdida de agua en la cocina\",\n    \"descripcion\": \"La canilla de la cocina pierde agua de forma constante desde hace dos días.\",\n    \"categoria\": \"PLOMERIA\",\n    \"prioridad\": \"ALTA\",\n    \"fechaAlta\": \"2026-11-26T19:05:11.8138042\",\n    \"estado\": \"ABIERTO\",\n    \"_links\": {\n    \"self\": {\n    \"href\": \"http://localhost:8081/incidentes/2\"\n     }, \"contrato\": {\n    \"href\": \"http://localhost:8081/contratos/1\" },\n    \"informes\": {\n    \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=2\"\n    }\n }",
+            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 1,\n  \"titulo\": \"Pérdida de agua en la cocina\",\n  \"descripcion\": \"La canilla de la cocina pierde agua de forma constante desde hace dos días.\",\n  \"categoria\": \"PLOMERIA\",\n  \"prioridad\": \"ALTA\"\n}",
@@ -1773,7 +1788,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n    \"id\": 2,\n    \"contratoId\": 1,\n    \"titulo\": \"Tomacorriente sin funcionar en el dormitorio\",\n    \"descripcion\": \"El tomacorriente de la pared norte del dormitorio dejó de funcionar.\",\n    \"categoria\": \"ELECTRICIDAD\",\n    \"prioridad\": \"BAJA\",\n    \"fechaAlta\": \"2026-11-26T19:42:39.3050429\",\n    \"estado\": \"ABIERTO\",\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/incidentes/2\"\n        },\n        \"contrato\": {\n            \"href\": \"http://localhost:8081/contratos/1\"\n        },\n        \"informes\": {\n            \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=2\"\n        }\n    }\n}",
+            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 1,\n  \"titulo\": \"Tomacorriente sin funcionar en el dormitorio\",\n  \"descripcion\": \"El tomacorriente de la pared norte del dormitorio dejó de funcionar.\",\n  \"categoria\": \"ELECTRICIDAD\",\n  \"prioridad\": \"BAJA\"\n}",
@@ -1817,7 +1832,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n    \"id\": 3,\n    \"contratoId\": 2,\n    \"titulo\": \"Puerta del balcón desajustada\",\n    \"descripcion\": \"La puerta del balcón roza el marco y no cierra bien.\",\n    \"categoria\": \"GENERAL\",\n    \"prioridad\": \"MEDIA\",\n    \"fechaAlta\": \"2026-11-26T19:44:07.826972\",\n    \"estado\": \"ABIERTO\",\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/incidentes/3\"\n        },\n        \"contrato\": {\n            \"href\": \"http://localhost:8081/contratos/2\"\n        },\n        \"informes\": {\n            \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=3\"\n        }\n    }\n}",
+            "description": "HTTP esperado: 201 Created\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 2,\n  \"titulo\": \"Puerta del balcón desajustada\",\n  \"descripcion\": \"La puerta del balcón roza el marco y no cierra bien.\",\n  \"categoria\": \"GENERAL\",\n  \"prioridad\": \"MEDIA\"\n}",
@@ -1857,7 +1872,7 @@
                 "1"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n    \"id\": 1,\n    \"contratoId\": 1,\n    \"titulo\": \"Pérdida de agua en la cocina\",\n    \"descripcion\": \"La canilla de la cocina pierde agua de forma constante desde hace dos días.\",\n    \"categoria\": \"PLOMERIA\",\n    \"prioridad\": \"ALTA\",\n    \"fechaAlta\": \"2026-11-26T19:41:23.956939\",\n    \"estado\": \"ABIERTO\",\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/incidentes/1\"\n        },\n        \"contrato\": {\n            \"href\": \"http://localhost:8081/contratos/1\"\n        },\n        \"informes\": {\n            \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=1\"\n        }\n    }\n}"
+            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n}"
           }
         },
         {
@@ -1888,7 +1903,7 @@
                 "1"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n    \"id\": 1,\n    \"propiedadId\": 1,\n    \"propietarioId\": 1,\n    \"inquilinoId\": 3,\n    \"fechaInicio\": \"2026-03-01\",\n    \"fechaFin\": \"2028-02-29\",\n    \"duracionMeses\": 24,\n    \"importeMensual\": 350000,\n    \"diaVencimientoMensual\": 10,\n    \"descripcion\": \"Alquiler departamento San Martín 2450\",\n    \"estado\": \"ACTIVO\",\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/contratos/1\"\n        }\n    }\n}"
+            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n}"
           }
         },
         {
@@ -1925,7 +1940,7 @@
                 "estado"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n    \"id\": 1,\n    \"contratoId\": 1,\n    \"titulo\": \"Pérdida de agua en la cocina\",\n    \"descripcion\": \"La canilla de la cocina pierde agua de forma constante desde hace dos días.\",\n    \"categoria\": \"PLOMERIA\",\n    \"prioridad\": \"ALTA\",\n    \"fechaAlta\": \"2026-11-26T19:41:23.956939\",\n    \"estado\": \"EN_PROCESO\",\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/incidentes/1\"\n        },\n        \"contrato\": {\n            \"href\": \"http://localhost:8081/contratos/1\"\n        },\n        \"informes\": {\n            \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=1\"\n        }\n    }\n}",
+            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"estado\": \"EN_PROCESO\"\n}",
@@ -1971,7 +1986,7 @@
                 "estado"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n    \"id\": 2,\n    \"contratoId\": 1,\n    \"titulo\": \"Tomacorriente sin funcionar en el dormitorio\",\n    \"descripcion\": \"El tomacorriente de la pared norte del dormitorio dejó de funcionar.\",\n    \"categoria\": \"ELECTRICIDAD\",\n    \"prioridad\": \"BAJA\",\n    \"fechaAlta\": \"2026-11-26T19:42:39.305043\",\n    \"estado\": \"CANCELADO\",\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/incidentes/2\"\n        },\n        \"contrato\": {\n            \"href\": \"http://localhost:8081/contratos/1\"\n        },\n        \"informes\": {\n            \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=2\"\n        }\n    }\n}",
+            "description": "HTTP esperado: 200 OK\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"estado\": \"CANCELADO\"\n}",
@@ -2012,7 +2027,7 @@
                 "historial"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: lista ordenada cronológicamente con el alta del incidente y el cambio de ABIERTO a EN_PROCESO\n[\n    {\n        \"id\": 1,\n        \"incidenteId\": 1,\n        \"estadoAnterior\": null,\n        \"estadoNuevo\": \"ABIERTO\",\n        \"fechaHora\": \"2026-11-26T19:41:23.956939\",\n        \"links\": [\n            {\n                \"rel\": \"self\",\n                \"href\": \"http://localhost:8081/incidentes/1/historial\"\n            },\n            {\n                \"rel\": \"incidente\",\n                \"href\": \"http://localhost:8081/incidentes/1\"\n            }\n        ]\n    },\n    {\n        \"id\": 4,\n        \"incidenteId\": 1,\n        \"estadoAnterior\": \"ABIERTO\",\n        \"estadoNuevo\": \"EN_PROCESO\",\n        \"fechaHora\": \"2026-11-26T19:47:39.521156\",\n        \"links\": [\n            {\n                \"rel\": \"self\",\n                \"href\": \"http://localhost:8081/incidentes/1/historial\"\n            },\n            {\n                \"rel\": \"incidente\",\n                \"href\": \"http://localhost:8081/incidentes/1\"\n            }\n        ]\n    }\n]"
+            "description": "HTTP esperado: 200 OK\nResultado esperado: lista ordenada cronológicamente con el alta del incidente y el cambio de ABIERTO a EN_PROCESO\n[\n]"
           }
         },
         {
@@ -2048,7 +2063,7 @@
                 }
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: los incidentes 1 y 2\n\n   [\n    {\n        \"id\": 1,\n        \"contratoId\": 1,\n        \"titulo\": \"Pérdida de agua en la cocina\",\n        \"descripcion\": \"La canilla de la cocina pierde agua de forma constante desde hace dos días.\",\n        \"categoria\": \"PLOMERIA\",\n        \"prioridad\": \"ALTA\",\n        \"fechaAlta\": \"2026-11-26T19:41:23.956939\",\n        \"estado\": \"EN_PROCESO\",\n        \"links\": [\n            {\n                \"rel\": \"self\",\n                \"href\": \"http://localhost:8081/incidentes/1\"\n            },\n            {\n                \"rel\": \"contrato\",\n                \"href\": \"http://localhost:8081/contratos/1\"\n            },\n            {\n                \"rel\": \"informes\",\n                \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=1\"\n            }\n        ]\n    },\n    {\n        \"id\": 2,\n        \"contratoId\": 1,\n        \"titulo\": \"Tomacorriente sin funcionar en el dormitorio\",\n        \"descripcion\": \"El tomacorriente de la pared norte del dormitorio dejó de funcionar.\",\n        \"categoria\": \"ELECTRICIDAD\",\n        \"prioridad\": \"BAJA\",\n        \"fechaAlta\": \"2026-11-26T19:42:39.305043\",\n        \"estado\": \"CANCELADO\",\n        \"links\": ["
+            "description": "HTTP esperado: 200 OK\nResultado esperado: los incidentes 1 y 2\n\n\n]"
           }
         },
         {
@@ -2084,7 +2099,7 @@
                 }
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: solo el incidente 3\n[\n    {\n        \"id\": 3,\n        \"contratoId\": 2,\n        \"titulo\": \"Puerta del balcón desajustada\",\n        \"descripcion\": \"La puerta del balcón roza el marco y no cierra bien.\",\n        \"categoria\": \"GENERAL\",\n        \"prioridad\": \"MEDIA\",\n        \"fechaAlta\": \"2026-11-26T19:44:07.826972\",\n        \"estado\": \"ABIERTO\",\n        \"links\": [\n            {\n                \"rel\": \"self\",\n                \"href\": \"http://localhost:8081/incidentes/3\"\n            },\n            {\n                \"rel\": \"contrato\",\n                \"href\": \"http://localhost:8081/contratos/2\"\n            },\n            {\n                \"rel\": \"informes\",\n                \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=3\"\n            }\n        ]\n    }\n]"
+            "description": "HTTP esperado: 200 OK\nResultado esperado: solo el incidente 3\n[\n]"
           }
         },
         {
@@ -2120,7 +2135,7 @@
                 }
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: solo el incidente 1\n[\n    {\n        \"id\": 1,\n        \"contratoId\": 1,\n        \"titulo\": \"Pérdida de agua en la cocina\",\n        \"descripcion\": \"La canilla de la cocina pierde agua de forma constante desde hace dos días.\",\n        \"categoria\": \"PLOMERIA\",\n        \"prioridad\": \"ALTA\",\n        \"fechaAlta\": \"2026-11-26T19:41:23.956939\",\n        \"estado\": \"EN_PROCESO\",\n        \"links\": [\n            {\n                \"rel\": \"self\",\n                \"href\": \"http://localhost:8081/incidentes/1\"\n            },\n            {\n                \"rel\": \"contrato\",\n                \"href\": \"http://localhost:8081/contratos/1\"\n            },\n            {\n                \"rel\": \"informes\",\n                \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=1\"\n            }\n        ]\n    }\n]"
+            "description": "HTTP esperado: 200 OK\nResultado esperado: solo el incidente 1\n[\n]"
           }
         },
         {
@@ -2160,7 +2175,7 @@
                 }
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: solo el incidente 2\n[\n    {\n        \"id\": 2,\n        \"contratoId\": 1,\n        \"titulo\": \"Tomacorriente sin funcionar en el dormitorio\",\n        \"descripcion\": \"El tomacorriente de la pared norte del dormitorio dejó de funcionar.\",\n        \"categoria\": \"ELECTRICIDAD\",\n        \"prioridad\": \"BAJA\",\n        \"fechaAlta\": \"2026-11-26T19:42:39.305043\",\n        \"estado\": \"CANCELADO\",\n        \"links\": [\n            {\n                \"rel\": \"self\",\n                \"href\": \"http://localhost:8081/incidentes/2\"\n            },\n            {\n                \"rel\": \"contrato\",\n                \"href\": \"http://localhost:8081/contratos/1\"\n            },\n            {\n                \"rel\": \"informes\",\n                \"href\": \"http://localhost:8081/informes-resolucion?incidenteId=2\"\n            }\n        ]\n    }\n]"
+            "description": "HTTP esperado: 200 OK\nResultado esperado: solo el incidente 2\n[\n]"
           }
         },
         {
@@ -2231,7 +2246,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n    \"message\": \"responsable: El responsable es obligatorio\\ndescripcionTrabajo: La descripción del trabajo es obligatoria\\n\",\n    \"status_code\": 400,\n    \"uri\": \"/incidentes/1/resolucion\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 1,\n  \"categoria\": \"PLOMERIA\",\n  \"prioridad\": \"ALTA\"\n}",
@@ -2275,7 +2290,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n    \"message\": \"El cuerpo de la solicitud no tiene un formato válido\",\n    \"status_code\": 400,\n    \"uri\": \"/incidentes\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 1,\n  \"titulo\": \"Humedad en el techo\",\n  \"descripcion\": \"Aparecieron manchas de humedad en el techo del living.\",\n  \"categoria\": \"ALBANILERIA\",\n  \"prioridad\": \"ALTA\"\n}",
@@ -2319,7 +2334,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n  \"message\": \"El cuerpo de la solicitud no tiene un formato válido\",\n  \"status_code\": 400,\n  \"uri\": \"/incidentes\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 1,\n  \"titulo\": \"Humedad en el techo\",\n  \"descripcion\": \"Aparecieron manchas de humedad en el techo del living.\",\n  \"categoria\": \"GENERAL\",\n  \"prioridad\": \"URGENTE\"\n}",
@@ -2363,7 +2378,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n  \"message\": \"titulo: El título no puede superar los 255 caracteres\\n\",\n  \"status_code\": 400,\n  \"uri\": \"/incidentes\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 1,\n  \"titulo\": \"Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimiento Problema de mantenimie\",\n  \"descripcion\": \"Descripción válida del problema.\",\n  \"categoria\": \"GENERAL\",\n  \"prioridad\": \"BAJA\"\n}",
@@ -2409,7 +2424,7 @@
                 "estado"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n  \"message\": \"El cuerpo de la solicitud no tiene un formato válido\",\n  \"status_code\": 400,\n  \"uri\": \"/incidentes/3/estado\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"estado\": \"FINALIZADO\"\n}",
@@ -2455,7 +2470,7 @@
                 "estado"
               ]
             },
-            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n  \"message\": \"estado: El estado es obligatorio\\n\",\n  \"status_code\": 400,\n  \"uri\": \"/incidentes/3/estado\"\n}",
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{}",
@@ -2499,7 +2514,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n  \"message\": \"No existe el contrato con id=999\",\n  \"status_code\": 404,\n  \"uri\": \"/incidentes\"\n}",
+            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 999,\n  \"titulo\": \"Pérdida de gas en la cocina\",\n  \"descripcion\": \"Se siente olor a gas cerca de la cocina.\",\n  \"categoria\": \"GAS\",\n  \"prioridad\": \"ALTA\"\n}",
@@ -2539,7 +2554,7 @@
                 "999"
               ]
             },
-            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n  \"message\": \"No existe el incidente con id=999\",\n  \"status_code\": 404,\n  \"uri\": \"/incidentes/999\"\n}"
+            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n}"
           }
         },
         {
@@ -2576,7 +2591,7 @@
                 "estado"
               ]
             },
-            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n  \"message\": \"No existe el incidente con id=999\",\n  \"status_code\": 404,\n  \"uri\": \"/incidentes/999/estado\"\n}",
+            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"estado\": \"EN_PROCESO\"\n}",
@@ -2617,7 +2632,7 @@
                 "historial"
               ]
             },
-            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n  \"message\": \"No existe el incidente con id=999\",\n  \"status_code\": 404,\n  \"uri\": \"/incidentes/999/historial\"\n}"
+            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n}"
           }
         },
         {
@@ -2652,7 +2667,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 409 Conflict\nResultado esperado:\n{\n  \"message\": \"El contrato 3 no se encuentra activo (estado: FINALIZADO)\",\n  \"status_code\": 409,\n  \"uri\": \"/incidentes\"\n}",
+            "description": "HTTP esperado: 409 Conflict\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 3,\n  \"titulo\": \"Pérdida de agua en el baño\",\n  \"descripcion\": \"La canilla del baño pierde agua.\",\n  \"categoria\": \"PLOMERIA\",\n  \"prioridad\": \"MEDIA\"\n}",
@@ -2696,7 +2711,7 @@
                 "incidentes"
               ]
             },
-            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n  \"message\": \"No existe el contrato con id=4\",\n  \"status_code\": 404,\n  \"uri\": \"/incidentes\"\n}",
+            "description": "HTTP esperado: 404 Not Found\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"contratoId\": 4,\n  \"titulo\": \"Pérdida de agua en el baño\",\n  \"descripcion\": \"La canilla del baño pierde agua.\",\n  \"categoria\": \"PLOMERIA\",\n  \"prioridad\": \"MEDIA\"\n}",
@@ -2742,7 +2757,7 @@
                 "estado"
               ]
             },
-            "description": "HTTP esperado: 409 Conflict\nResultado esperado:\n{\n  \"message\": \"La resolución de un incidente se realiza mediante un informe de resolución\",\n  \"status_code\": 409,\n  \"uri\": \"/incidentes/3/estado\"\n}",
+            "description": "HTTP esperado: 409 Conflict\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"estado\": \"RESUELTO\"\n}",
@@ -2788,7 +2803,7 @@
                 "estado"
               ]
             },
-            "description": "HTTP esperado: 409 Conflict\nResultado esperado:\n{\n  \"message\": \"Los incidentes cancelados no admiten nuevas transiciones\",\n  \"status_code\": 409,\n  \"uri\": \"/incidentes/2/estado\"\n}",
+            "description": "HTTP esperado: 409 Conflict\nResultado esperado:\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"estado\": \"EN_PROCESO\"\n}",
@@ -2803,7 +2818,1110 @@
       ]
     },
     {
-      "name": "4. Recorrido de mantenimiento",
+      "name": "4. S04 Informes de resolución",
+      "description": "Correr inmediatamente después de la carpeta S03: el incidente 1 debe estar EN_PROCESO, el 2 CANCELADO y el 3 ABIERTO, sin informes. Los ids de los informes creados se guardan solos en las variables ID_INFORME_1 e ID_INFORME_2.\n\nCasos generados desde scripts/casos_prueba_S04_resoluciones.txt",
+      "item": [
+        {
+          "name": "Login (obtiene el token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set(\"token\", pm.response.json().token);",
+                  "    pm.collectionVariables.set(\"informesCreados\", 0);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK\nResultado esperado: {\"token\": \"eyJ...\", \"tipo\": \"Bearer\"}\n\nSin token, la consulta debe ser rechazada:",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"pass\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Sin token -> 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion?incidenteId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ],
+              "query": [
+                {
+                  "key": "incidenteId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "HTTP esperado: 401 Unauthorized\nResultado esperado: el sistema solicita autenticación y no devuelve el listado.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "1) OPERACIÓN PRINCIPAL EXITOSA: RESOLVER UN INCIDENTE Y REGISTRAR EL INFORME",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ]
+            },
+            "description": "HTTP esperado: 201 Created\nResultado esperado: se crea un informe para el incidente 1 con ID y fecha y hora generados por el sistema. \nEl informe conserva la descripción, el responsable, el costo y las observaciones enviados. Anotar el ID como <ID_INFORME_1> y la fecha y hora informada.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incidenteId\": 1,\n  \"descripcionTrabajo\": \"Se reemplazó la junta de la canilla de la cocina.\",\n  \"responsable\": \"Ariel Reynoso\",\n  \"costo\": 1500.0,\n  \"observaciones\": \"Se probó la conexión y se verificó que no hubiera pérdidas.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1b) Verificar el estado del incidente y su historial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "1"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en ambas consultas\nResultado esperado: el incidente queda RESUELTO. El historial conserva el alta y el inicio de atención, y suma una sola transición de EN_PROCESO a RESUELTO.\nLa fechaHora de esa transición coincide con la fecha y hora del informe."
+          }
+        },
+        {
+          "name": "1b) Verificar el estado del incidente y su historial (2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/1/historial",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "1",
+                "historial"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en ambas consultas\nResultado esperado: el incidente queda RESUELTO. El historial conserva el alta y el inicio de atención, y suma una sola transición de EN_PROCESO a RESUELTO.\nLa fechaHora de esa transición coincide con la fecha y hora del informe."
+          }
+        },
+        {
+          "name": "2) CONSULTA POR IDENTIFICADOR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion",
+                "1"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK\nResultado esperado: se devuelve el informe del caso 1 con sus datos y los enlaces HATEOAS:"
+          }
+        },
+        {
+          "name": "3a) Filtrar por el incidente 1 usando el enlace \"informes\" del caso 1b",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion?incidenteId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ],
+              "query": [
+                {
+                  "key": "incidenteId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "HTTP esperado: 200 OK\nResultado esperado: el listado contiene únicamente el informe <ID_INFORME_1>,\nasociado al incidente 1."
+          }
+        },
+        {
+          "name": "3b) Filtrar por un incidente sin informes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion?incidenteId=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ],
+              "query": [
+                {
+                  "key": "incidenteId",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "HTTP esperado: 200 OK\nResultado esperado: el listado está vacío. No incluye el informe del incidente 1."
+          }
+        },
+        {
+          "name": "4) RECHAZO POR DATOS INVÁLIDOS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/3/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "3",
+                "estado"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en ambas solicitudes\nResultado esperado: el incidente 3 queda EN_PROCESO y el historial registra la transición\ndesde ABIERTO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"EN_PROCESO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4) RECHAZO POR DATOS INVÁLIDOS (2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/3/historial",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "3",
+                "historial"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en ambas solicitudes\nResultado esperado: el incidente 3 queda EN_PROCESO y el historial registra la transición\ndesde ABIERTO."
+          }
+        },
+        {
+          "name": "4a) Enviar un costo negativo para un incidente que sí puede resolverse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ]
+            },
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado: se informa que el costo debe ser mayor o igual a cero.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incidenteId\": 3,\n  \"descripcionTrabajo\": \"Se ajustó la puerta del balcón.\",\n  \"responsable\": \"Ariel Reynoso\",\n  \"costo\": -100.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4b) Omitir los campos obligatorios descripción, responsable y costo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ]
+            },
+            "description": "HTTP esperado: 400 Bad Request\nResultado esperado: el sistema rechaza los datos obligatorios faltantes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incidenteId\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5a) Intentar resolver un incidente inexistente con datos válidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ]
+            },
+            "description": "HTTP esperado: 404 Not Found\nResultado esperado: se informa que el incidente no existe. No se genera un informe.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incidenteId\": 999,\n  \"descripcionTrabajo\": \"Se reparó la conexión.\",\n  \"responsable\": \"Ariel Reynoso\",\n  \"costo\": 0.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6a) Volver a resolver el incidente 1 mientras sigue RESUELTO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 409\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ]
+            },
+            "description": "HTTP esperado: 409 Conflict\nResultado esperado: se rechaza la resolución porque el incidente debe estar EN_PROCESO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incidenteId\": 1,\n  \"descripcionTrabajo\": \"Se volvió a revisar la canilla.\",\n  \"responsable\": \"Ariel Reynoso\",\n  \"costo\": 0.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6b) Verificar que el intento anterior no dejó cambios parciales",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion",
+                "1"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en las tres consultas\nResultado esperado: se mantiene únicamente <ID_INFORME_1> con sus datos originales.\nEl incidente sigue RESUELTO y su historial coincide con el verificado en el caso 1b."
+          }
+        },
+        {
+          "name": "6b) Verificar que el intento anterior no dejó cambios parciales (2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "1"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en las tres consultas\nResultado esperado: se mantiene únicamente <ID_INFORME_1> con sus datos originales.\nEl incidente sigue RESUELTO y su historial coincide con el verificado en el caso 1b."
+          }
+        },
+        {
+          "name": "6b) Verificar que el intento anterior no dejó cambios parciales (3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/1/historial",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "1",
+                "historial"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en las tres consultas\nResultado esperado: se mantiene únicamente <ID_INFORME_1> con sus datos originales.\nEl incidente sigue RESUELTO y su historial coincide con el verificado en el caso 1b."
+          }
+        },
+        {
+          "name": "6c) Intentar resolver el incidente 2, que está CANCELADO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 409\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ]
+            },
+            "description": "HTTP esperado: 409 Conflict\nResultado esperado: se rechaza la resolución porque el incidente está CANCELADO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incidenteId\": 2,\n  \"descripcionTrabajo\": \"Se revisó el tomacorriente del dormitorio.\",\n  \"responsable\": \"Ariel Reynoso\",\n  \"costo\": 0.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7a) Reabrir el incidente 1 después de la primera resolución (S03)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/1/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "1",
+                "estado"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK\nResultado esperado: el incidente queda REABIERTO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"REABIERTO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7a) Reabrir el incidente 1 después de la primera resolución (S03) (2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion/{{ID_INFORME_1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion",
+                "{{ID_INFORME_1}}"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK\nResultado esperado: el primer informe sigue disponible con sus datos originales."
+          }
+        },
+        {
+          "name": "7b) Volver a iniciar la atención (S03)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/1/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "1",
+                "estado"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK\nResultado esperado: el incidente vuelve a EN_PROCESO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"EN_PROCESO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7c) Resolver nuevamente el mismo incidente (S04). Informar costo cero y omitir observaciones.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ]
+            },
+            "description": "HTTP esperado: 201 Created\nResultado esperado: se crea un segundo informe para el incidente 1, con costo cero\ny un ID distinto del primero. Anotar el ID como <ID_INFORME_2> y su fecha y hora.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incidenteId\": 1,\n  \"descripcionTrabajo\": \"Se ajustó el flexible y se verificó nuevamente la conexión.\",\n  \"responsable\": \"Ariel Reynoso\",\n  \"costo\": 0.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7d) Verificar ambos informes, el estado final y el historial completo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion?incidenteId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion"
+              ],
+              "query": [
+                {
+                  "key": "incidenteId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en las cuatro consultas\nResultado esperado: el listado contiene exactamente <ID_INFORME_1> y <ID_INFORME_2>,\ncon sus datos respectivos. La consulta por ID devuelve el segundo informe.\nEl incidente queda RESUELTO y su historial contiene, en orden cronológico:\nLos intentos rechazados no agregan informes ni transiciones al historial."
+          }
+        },
+        {
+          "name": "7d) Verificar ambos informes, el estado final y el historial completo (2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/informes-resolucion/{{ID_INFORME_2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "informes-resolucion",
+                "{{ID_INFORME_2}}"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en las cuatro consultas\nResultado esperado: el listado contiene exactamente <ID_INFORME_1> y <ID_INFORME_2>,\ncon sus datos respectivos. La consulta por ID devuelve el segundo informe.\nEl incidente queda RESUELTO y su historial contiene, en orden cronológico:\nLos intentos rechazados no agregan informes ni transiciones al historial."
+          }
+        },
+        {
+          "name": "7d) Verificar ambos informes, el estado final y el historial completo (3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "1"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en las cuatro consultas\nResultado esperado: el listado contiene exactamente <ID_INFORME_1> y <ID_INFORME_2>,\ncon sus datos respectivos. La consulta por ID devuelve el segundo informe.\nEl incidente queda RESUELTO y su historial contiene, en orden cronológico:\nLos intentos rechazados no agregan informes ni transiciones al historial."
+          }
+        },
+        {
+          "name": "7d) Verificar ambos informes, el estado final y el historial completo (4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP esperado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/incidentes/1/historial",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "incidentes",
+                "1",
+                "historial"
+              ]
+            },
+            "description": "HTTP esperado: 200 OK en las cuatro consultas\nResultado esperado: el listado contiene exactamente <ID_INFORME_1> y <ID_INFORME_2>,\ncon sus datos respectivos. La consulta por ID devuelve el segundo informe.\nEl incidente queda RESUELTO y su historial contiene, en orden cronológico:\nLos intentos rechazados no agregan informes ni transiciones al historial."
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Recorrido de mantenimiento",
       "description": "Antes de correr, vaciar las tablas de incidentes en MySQL:\nSET FOREIGN_KEY_CHECKS=0; TRUNCATE informe_resolucion; TRUNCATE historial_estado_incidente; TRUNCATE incidente; SET FOREIGN_KEY_CHECKS=1;\n\nCasos generados desde scripts/recorrido_mantenimiento.txt",
       "item": [
         {
@@ -2819,6 +3937,7 @@
                   "});",
                   "if (pm.response.code === 200) {",
                   "    pm.collectionVariables.set(\"token\", pm.response.json().token);",
+                  "    pm.collectionVariables.set(\"informesCreados\", 0);",
                   "}"
                 ]
               }
@@ -2910,7 +4029,12 @@
                 "exec": [
                   "pm.test(\"HTTP esperado 409\", function () {",
                   "    pm.response.to.have.status(409);",
-                  "});"
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
                 ]
               }
             }
@@ -3036,7 +4160,12 @@
                 "exec": [
                   "pm.test(\"HTTP esperado 201\", function () {",
                   "    pm.response.to.have.status(201);",
-                  "});"
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
                 ]
               }
             }
@@ -3080,7 +4209,12 @@
                 "exec": [
                   "pm.test(\"HTTP esperado 409\", function () {",
                   "    pm.response.to.have.status(409);",
-                  "});"
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
                 ]
               }
             }
@@ -3262,7 +4396,12 @@
                 "exec": [
                   "pm.test(\"HTTP esperado 201\", function () {",
                   "    pm.response.to.have.status(201);",
-                  "});"
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    const n = Number(pm.collectionVariables.get(\"informesCreados\") || 0) + 1;",
+                  "    pm.collectionVariables.set(\"informesCreados\", n);",
+                  "    pm.collectionVariables.set(\"ID_INFORME_\" + n, pm.response.json().id);",
+                  "}"
                 ]
               }
             }
@@ -3329,7 +4468,7 @@
                 }
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: dos informes del incidente 1:\n  id=1 \"Cambio del cuerito de la canilla\", costo 15000.00\n  id=2 \"Reemplazo completo de la canilla\", costo 42000.00"
+            "description": "HTTP esperado: 200 OK\nResultado esperado: dos informes del incidente 1:"
           }
         },
         {
@@ -3361,7 +4500,7 @@
                 "historial"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: seis transiciones ordenadas cronológicamente:\n  1. null       -> ABIERTO\n  2. ABIERTO    -> EN_PROCESO\n  3. EN_PROCESO -> RESUELTO   (misma fecha y hora que el informe 1)\n  4. RESUELTO   -> REABIERTO\n  5. REABIERTO  -> EN_PROCESO\n  6. EN_PROCESO -> RESUELTO   (misma fecha y hora que el informe 2)\nLos intentos rechazados de los pasos 2, 4b y 4c no agregaron entradas al historial ni informes."
+            "description": "HTTP esperado: 200 OK\nResultado esperado: seis transiciones ordenadas cronológicamente:\nLos intentos rechazados de los pasos 2, 4b y 4c no agregaron entradas al historial ni informes."
           }
         },
         {
@@ -3398,7 +4537,7 @@
       ]
     },
     {
-      "name": "5. Recorrido de facturación y pago",
+      "name": "6. Recorrido de facturación y pago",
       "description": "Antes de correr, vaciar facturas y pagos en MySQL:\nSET FOREIGN_KEY_CHECKS=0; TRUNCATE pago; TRUNCATE factura; SET FOREIGN_KEY_CHECKS=1;\n\nCasos generados desde scripts/recorrido_facturacion_pago.txt",
       "item": [
         {
@@ -3414,6 +4553,7 @@
                   "});",
                   "if (pm.response.code === 200) {",
                   "    pm.collectionVariables.set(\"token\", pm.response.json().token);",
+                  "    pm.collectionVariables.set(\"informesCreados\", 0);",
                   "}"
                 ]
               }
@@ -3567,7 +4707,7 @@
                 "1"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: datos de la factura 1 con los enlaces HATEOAS\n  \"self\":     http://localhost:8081/facturas/1\n  \"contrato\": http://localhost:8081/contratos/1\n  \"pago\":     http://localhost:8081/pagos/1"
+            "description": "HTTP esperado: 200 OK\nResultado esperado: datos de la factura 1 con los enlaces HATEOAS"
           }
         },
         {
@@ -3598,7 +4738,7 @@
                 "1"
               ]
             },
-            "description": "HTTP esperado: 200 OK\nResultado esperado: datos del pago con los enlaces HATEOAS\n{\n    \"_links\": {\n        \"self\": {\n            \"href\": \"http://localhost:8081/pagos/1\"\n        },\n        \"factura\": {\n            \"href\": \"http://localhost:8081/facturas/1\"\n        }\n    },\n    \"id\": 1,\n    \"facturaId\": 1,\n    \"fechaPago\": \"<fecha de ejecución>\",\n    \"medioPago\": \"TRANSFERENCIA\",\n    \"importePagado\": 45000.00,\n    \"interes\": 0.00\n}"
+            "description": "HTTP esperado: 200 OK\nResultado esperado: datos del pago con los enlaces HATEOAS\n{\n}"
           }
         },
         {
@@ -3633,7 +4773,7 @@
                 "pagos"
               ]
             },
-            "description": "HTTP esperado: 409 Conflict\nResultado esperado: No permite realizar el pago.\n{\n    \"message\": \"La factura no se encuentra en un estado que permita realizar el pago.\",\n    \"status_code\": 409,\n    \"uri\": \"/pagos\"\n}",
+            "description": "HTTP esperado: 409 Conflict\nResultado esperado: No permite realizar el pago.\n{\n}",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"facturaId\": 1,\n  \"fechaPago\": \"2025-01-01\",\n  \"medioPago\": \"TRANSFERENCIA\",\n  \"importePagado\": 280000.0,\n  \"interes\": 0.0\n}",

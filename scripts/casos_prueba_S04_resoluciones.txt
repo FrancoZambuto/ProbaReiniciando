@@ -36,7 +36,7 @@ Resolver el incidente 1, que está EN_PROCESO.
 curl -X 'POST' \
   'http://localhost:8081/informes-resolucion' \
   -H 'accept: */*' \
-  -H 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc5NTkwMTQxMywiZXhwIjoxNzk1OTA1MDEzfQ.hVM_6CBzHAjZ0VFuk2g2Z5EGXY88VF_jAqM0XDYtxrl02bVRv4CKHiQ3MKdGcw3iSPb9wXvHjKHUyf0B_Y3-hA' \
+  -H 'Authorization: Bearer <TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{   "incidenteId": 1,
     "descripcionTrabajo": "Se reemplazó la junta de la canilla de la cocina.",
@@ -72,7 +72,7 @@ Resultado esperado: se devuelve el informe del caso 1 con sus datos y los enlace
 ----------------------------------------------------------------------------------------------------
 3a) Filtrar por el incidente 1 usando el enlace "informes" del caso 1b
 
-curl -X 'GET' 'http://localhost:8081/informes-resolucion?incidenteId=1'-H 'accept: */*' -H 'Authorization: Bearer <TOKEN>'
+curl -X 'GET' 'http://localhost:8081/informes-resolucion?incidenteId=1' -H 'accept: */*' -H 'Authorization: Bearer <TOKEN>'
 
 HTTP esperado: 200 OK
 Resultado esperado: el listado contiene únicamente el informe <ID_INFORME_1>,
@@ -91,7 +91,7 @@ Resultado esperado: el listado está vacío. No incluye el informe del incidente
 Preparación: pasar el incidente 3 a EN_PROCESO y consultar su historial antes de las
 solicitudes inválidas.
 
-curl -X 'PATCH' 'http://localhost:8081/incidentes/3/estado'-H 'accept: application/json' \
+curl -X 'PATCH' 'http://localhost:8081/incidentes/3/estado' -H 'accept: application/json' \
   -H 'Authorization: Bearer <TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -105,7 +105,7 @@ desde ABIERTO.
 
 4a) Enviar un costo negativo para un incidente que sí puede resolverse
 
-curl -X 'POST' 'http://localhost:8081/informes-resolucion'-H 'accept: */*'-H 'Authorization: Bearer <TOKEN>' \
+curl -X 'POST' 'http://localhost:8081/informes-resolucion' -H 'accept: */*' -H 'Authorization: Bearer <TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{   "incidenteId": 3,
     "descripcionTrabajo": "Se ajustó la puerta del balcón.",
@@ -122,7 +122,7 @@ curl -X 'POST' 'http://localhost:8081/informes-resolucion' -H 'accept: */*' \
   -H 'Authorization: Bearer <TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{   "incidenteId": 3
-}
+}'
 HTTP esperado: 400 Bad Request
 Resultado esperado: el sistema rechaza los datos obligatorios faltantes.
 
@@ -159,7 +159,7 @@ Resultado esperado: se rechaza la resolución porque el incidente debe estar EN_
 
 6b) Verificar que el intento anterior no dejó cambios parciales
 
-curl -X 'GET' 'http://localhost:8081/informes-resolucion/1'-H 'accept: */*' -H 'Authorization: Bearer <TOKEN>'
+curl -X 'GET' 'http://localhost:8081/informes-resolucion/1' -H 'accept: */*' -H 'Authorization: Bearer <TOKEN>'
 curl -X 'GET' 'http://localhost:8081/incidentes/1' -H 'accept: application/json' -H 'Authorization: Bearer <TOKEN>'
 curl -X 'GET' 'http://localhost:8081/incidentes/1/historial' -H 'accept: application/json' -H  'Authorization: Bearer <TOKEN>'
 
@@ -169,7 +169,7 @@ El incidente sigue RESUELTO y su historial coincide con el verificado en el caso
 
 6c) Intentar resolver el incidente 2, que está CANCELADO
 
-curl -X 'POST' 'http://localhost:8081/informes-resolucion'-H 'accept: */*' -H 'Authorization: Bearer <TOKEN>' \
+curl -X 'POST' 'http://localhost:8081/informes-resolucion' -H 'accept: */*' -H 'Authorization: Bearer <TOKEN>' \
   -H 'Content-Type: application/json' \
   -d '{   "incidenteId": 2,
     "descripcionTrabajo": "Se revisó el tomacorriente del dormitorio.",

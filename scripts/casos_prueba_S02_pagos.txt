@@ -31,7 +31,7 @@ Resultado esperado: {"message":"Debe autenticarse con un token válido","status_
 ----------------------------------------------------------------------------------------------------
 1a) Registrar un pago
 
-curl --location --request POST 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 2,"fechaPago": "2026-11-15","medioPago": "TRANSFERENCIA","importePagado": 45000.00,"interes": 0.00}'
+curl --location --request POST 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 2,"medioPago": "TRANSFERENCIA","importePagado": 45000.00,"interes": 0.00}'
 
 HTTP esperado: 201 Created
 Resultado esperado:
@@ -54,7 +54,7 @@ Resultado esperado:
 
 1b) Registrar un pago con intereses
 
-curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 4,"fechaPago": "2026-11-15","medioPago": "EFECTIVO","importePagado": 360000.00,"interes": 10000.00}'
+curl --location 'http://localhost:8081/pagos' --header 'Authorization: Bearer <TOKEN>' --header 'Content-Type: application/json' --data '{"facturaId": 4,"medioPago": "EFECTIVO","importePagado": 360000.00,"interes": 10000.00}'
 
 HTTP esperado: 201 Created
 Resultado esperado:
@@ -111,16 +111,19 @@ Resultado esperado:
         },
         "contrato": {
             "href": "http://localhost:8081/contratos/1"
+        },
+        "pago": {
+            "href": "http://localhost:8081/pagos/1"
         }
     },
     "concepto": "Reparación de puerta por mal uso",
     "contratoId": 1,
     "estado": "PAGADA",
-    "fechaEmision": "2026-11-15",
-    "fechaVencimiento": "2026-12-10",
+    "fechaEmision": "<fecha de ejecución>",
+    "fechaVencimiento": "2027-06-10",
     "id": 2,
     "importe": 45000.00,
-    "periodo": "2026-12",
+    "periodo": "2027-06",
     "tipo": "ADICIONAL"
 }
 
